@@ -63,6 +63,7 @@
     <link rel="stylesheet" href="styles/debug.css">
     <link rel="stylesheet" href="styles/responsive.css">
     <link rel="stylesheet" href="styles/landing.css">
+    <link rel="stylesheet" href="styles/aurora.css">
   </head>
   <body>
     <!-- Anime Styled Landing Overlay -->
@@ -185,7 +186,8 @@
         </ul>
       </div>
     </noscript>
-    <button class="fullscreen-button" id="fullscreenBtn" aria-label="Full Screen Mode" title="Full Screen Mode" onclick="toggleFullScreen()">
+    <div class="hud-dock" role="group" aria-label="Quick controls">
+    <button class="fullscreen-button" id="fullscreenBtn" data-tip="Full screen" aria-label="Full Screen Mode" title="Full Screen Mode" onclick="toggleFullScreen()">
       <svg class="fullscreen-enter-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 3 21 3 21 9"></polyline>
         <polyline points="9 21 3 21 3 15"></polyline>
@@ -199,7 +201,7 @@
         <polyline points="10 4 10 10 4 10"></polyline>
       </svg>
     </button>
-    <button class="settings-button" aria-label="Settings">
+    <button class="settings-button" aria-label="Settings" data-tip="Settings">
       <svg width="26" height="26" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Settings">
         <path stroke-width="10" d="M64 12v9 M64 107v9 M12 64h9 M107 64h9 M27.2 27.2l6.4 6.4 M94.4 94.4l6.4 6.4 M100.8 27.2l-6.4 6.4 M33.6 94.4l-6.4 6.4"/>
         <circle cx="64" cy="64" r="43" stroke-width="10"/>
@@ -207,8 +209,17 @@
         <path stroke-width="7" d="M64 31v8 M64 89v8 M31 64h8 M89 64h8 M40.7 40.7l5.7 5.7 M81.6 81.6l5.7 5.7 M87.3 40.7l-5.7 5.7 M46.4 81.6l-5.7 5.7"/>
       </svg>
     </button>
+    </div>
 
     <div class="settings-panel" id="settingsPanel">
+      <div class="settings-header">
+        <div class="settings-brand" aria-hidden="true">A</div>
+        <div class="settings-brand-text">
+          <h2>Settings</h2>
+          <p>Aura companion</p>
+        </div>
+        <button class="settings-close" type="button" aria-label="Close settings" onclick="if(window.toggleSettings) window.toggleSettings();">✕</button>
+      </div>
       <div class="settings-search-container">
         <input type="text" id="settingsSearch" class="settings-search-input" placeholder="Search settings..." data-ui-key="searchSettingsPlaceholder">
         <span class="search-icon">
@@ -311,7 +322,7 @@
           <label>Test AURA Voice</label>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
             <button id="previewVyraVoiceBtn" class="model-action-btn" type="button" style="width: 100%;">
-              🔊 Test AURA Voice
+              Test AURA Voice
             </button>
           </div>
           <div class="value-display" id="ttsPreviewStatus">Test Vyra's sweet, expressive voice powered by AURA TTS.</div>
@@ -355,6 +366,11 @@
           </div>
         </div>
       </div>
+
+      <div class="settings-footer">
+        <span>Aura · v1.0</span>
+        <a href="https://github.com/ar0x1/AURA" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
 
     <div class="nowtime">
@@ -375,8 +391,8 @@
       <div class="chat-sidebar-header">
         <span>Chat History</span>
         <div class="chat-sidebar-header-actions">
-          <button class="chat-sidebar-action-btn" type="button" data-action="export-all-chats" title="Export All Chats">⬇</button>
-          <button class="chat-sidebar-close" type="button" data-action="toggle-chat-sidebar">✕</button>
+          <button class="chat-sidebar-action-btn" type="button" data-action="export-all-chats" title="Export All Chats"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+          <button class="chat-sidebar-close" type="button" data-action="toggle-chat-sidebar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
       </div>
       <div id="chatList" class="chat-list"></div>
@@ -384,12 +400,12 @@
 
     <div id="promptBarContainer" class="prompt-bar-container">
       <div class="prompt-bar-top-controls">
-        <button id="chatSidebarToggle" class="chat-sidebar-toggle prompt-bar-btn" type="button" data-action="toggle-chat-sidebar" title="Chat History">📚 Chats</button>
+        <button id="chatSidebarToggle" class="chat-sidebar-toggle prompt-bar-btn" type="button" data-action="toggle-chat-sidebar" title="Chat History"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Chats</span></button>
         <button id="promptHistoryToggle" class="prompt-bar-history-toggle" type="button">
-          <span>💬 Conversation</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>Conversation</span>
           <span id="promptHistoryChevron">▼</span>
         </button>
-        <button class="chat-header-btn new-chat-btn prompt-bar-btn" type="button" data-action="new-chat" title="New Chat">＋ New</button>
+        <button class="chat-header-btn new-chat-btn prompt-bar-btn" type="button" data-action="new-chat" title="New Chat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>New</span></button>
       </div>
 
       <div id="promptBarHistory" class="prompt-bar-history">
@@ -425,11 +441,11 @@
 
     <div class="debug-panel" id="debugPanel">
       <div class="debug-header" id="debugHeader">
-        <span class="debug-header-title">🧰 Debug Panel</span>
+        <span class="debug-header-title">Debug console</span>
         <div class="debug-header-buttons">
-          <button class="debug-header-btn" type="button" data-action="clear-debug-log" title="Clear debug log">🧹</button>
-          <button class="debug-header-btn" type="button" data-action="copy-debug-log" title="Copy debug log to clipboard">📋</button>
-          <button class="debug-header-btn debug-close-btn" type="button" data-action="toggle-debugger" title="Close debug panel">✕</button>
+          <button class="debug-header-btn" type="button" data-action="clear-debug-log" title="Clear debug log"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+          <button class="debug-header-btn" type="button" data-action="copy-debug-log" title="Copy debug log to clipboard"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          <button class="debug-header-btn debug-close-btn" type="button" data-action="toggle-debugger" title="Close debug panel"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
       </div>
       <div class="debug-content">
@@ -466,10 +482,10 @@
         <div class="model-gallery-header">
           <div class="model-gallery-tabs" id="modelGalleryTabs">
             <button class="gallery-tab active" data-filter="anime" type="button">Live models</button>
-            <button class="gallery-tab" data-filter="azur" type="button">Azur Lane <span class="tab-lock-badge" id="azurTabLock">🔒</span></button>
-            <button class="gallery-tab" data-filter="mommys" type="button">🤤 🍽️ <span class="tab-lock-badge" id="mommysTabLock">🔒</span></button>
+            <button class="gallery-tab" data-filter="azur" type="button">Azur Lane <span class="tab-lock-badge" id="azurTabLock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></button>
+            <button class="gallery-tab" data-filter="mommys" type="button">Restricted <span class="tab-lock-badge" id="mommysTabLock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></button>
           </div>
-          <button class="model-gallery-close" id="modelGalleryCloseBtn" aria-label="Close">✕</button>
+          <button class="model-gallery-close" id="modelGalleryCloseBtn" aria-label="Close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <div class="model-gallery-grid-container">
@@ -482,14 +498,14 @@
     <div id="passcodeUnlockModal" class="passcode-modal-overlay" aria-hidden="true">
       <div class="passcode-modal">
         <div class="passcode-modal-header">
-          <span class="passcode-modal-icon">🔒</span>
+          <span class="passcode-modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <h3>Restricted Section</h3>
           <p>Enter the access code to unlock the Azur Lane and Mommy character sections.</p>
         </div>
         <form id="passcodeUnlockForm" class="passcode-modal-form" onsubmit="return false;">
           <div class="passcode-input-wrapper">
             <input type="password" id="passcodeCodeInput" class="passcode-input" placeholder="Enter access code..." autocomplete="off" spellcheck="false" />
-            <button type="button" id="passcodeToggleVisBtn" class="passcode-toggle-vis" title="Toggle visibility">👁️</button>
+            <button type="button" id="passcodeToggleVisBtn" class="passcode-toggle-vis" title="Toggle visibility"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div id="passcodeErrorMsg" class="passcode-error-msg"></div>
           <div class="passcode-modal-actions">

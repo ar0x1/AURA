@@ -1,25 +1,121 @@
+/* ============================================================================
+   AURA — DESIGN TOKENS
+   "Aurora Glass" system: deep-night surfaces, sakura-to-iris light,
+   layered glass, and quiet motion. Every legacy variable name is preserved
+   so existing components keep working.
+   ========================================================================== */
+
 :root {
-  --chatbox-bg-opacity: 0.85;
-  --message-bg-opacity: 0.45;
-  --maya-blue: #73c2fb;
-  --blush-pink: #ff7782;
-  --primary-accent: #ff7782;
-  --primary-glow: rgba(255, 119, 130, 0.4);
-  --secondary-accent: #73c2fb;
-  --anime-cyan: #73c2fb;
-  --bg-dark: #080a12;
-  --glass-bg: rgba(14, 18, 29, var(--chatbox-bg-opacity, 0.85));
-  --glass-border: rgba(115, 194, 251, 0.25);
-  --glass-border-hover: rgba(255, 119, 130, 0.5);
-  --text-main: #f8fafc;
-  --text-muted: #9494ad;
-  --chatbox-radius: 18px;
-  --chatbox-font-size: 13.5px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --focus-ring: 0 0 0 2px var(--primary-accent);
+  /* ---- Core palette ---------------------------------------------------- */
+  --aura-void: #06050d;
+  --aura-night: #0b0917;
+  --aura-abyss: #100d1e;
+  --aura-surface: #161226;
+  --aura-elevated: #1d1830;
+
+  --sakura: #ff7aa2;
+  --sakura-deep: #ff5b8d;
+  --sakura-soft: #ffb3c9;
+  --iris: #a78bfa;
+  --iris-deep: #8b6cf6;
+  --ice: #7fd4ff;
+  --mint: #6ee7c7;
+  --amber: #ffcf87;
+  --danger: #ff6b81;
+  --success: #5ee6a8;
+
+  --text-main: #f7f4ff;
+  --text-soft: #ddd6f3;
+  --text-muted: #9c94ba;
+  --text-faint: #6f6889;
+
+  /* ---- Legacy aliases (kept for existing components) ------------------- */
+  --maya-blue: var(--ice);
+  --blush-pink: var(--sakura);
+  --primary-accent: var(--sakura);
+  --primary-glow: rgba(255, 122, 162, 0.4);
+  --secondary-accent: var(--iris);
+  --anime-cyan: var(--ice);
+  --bg-dark: var(--aura-void);
+  --chatbox-bg-opacity: 0.86;
+  --message-bg-opacity: 0.5;
+  --chatbox-font-size: 14px;
+  --chatbox-radius: 16px;
+
+  /* ---- Glass surfaces -------------------------------------------------- */
+  --glass-bg: rgba(16, 13, 30, var(--chatbox-bg-opacity, 0.86));
+  --glass-bg-strong: rgba(13, 10, 24, 0.92);
+  --glass-bg-soft: rgba(28, 23, 48, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --glass-border-hover: rgba(255, 122, 162, 0.42);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.13);
+
+  /* ---- Gradients ------------------------------------------------------- */
+  --grad-primary: linear-gradient(135deg, #ff9ab8 0%, #c39bff 52%, #8fd8ff 100%);
+  --grad-primary-strong: linear-gradient(135deg, #ff7aa2 0%, #a78bfa 100%);
+  --grad-title: linear-gradient(120deg, #ffe9f2 0%, #ff9ab8 26%, #c39bff 58%, #8fd8ff 100%);
+  --grad-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  --grad-sheen: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.16) 45%, transparent 70%);
+  --grad-aurora: radial-gradient(60% 60% at 18% 20%, rgba(167, 139, 250, 0.35), transparent 70%),
+                 radial-gradient(50% 55% at 82% 18%, rgba(255, 122, 162, 0.28), transparent 72%),
+                 radial-gradient(60% 60% at 50% 92%, rgba(127, 212, 255, 0.22), transparent 70%);
+
+  /* ---- Radii ----------------------------------------------------------- */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+  --r-pill: 999px;
+
+  /* ---- Elevation ------------------------------------------------------- */
+  --shadow-xs: 0 2px 6px rgba(3, 2, 9, 0.35);
+  --shadow-sm: 0 6px 18px rgba(3, 2, 9, 0.4);
+  --shadow-md: 0 16px 40px rgba(3, 2, 9, 0.5);
+  --shadow-lg: 0 30px 80px rgba(2, 1, 6, 0.62);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glow-sakura: 0 10px 34px rgba(255, 122, 162, 0.22), 0 0 0 1px rgba(255, 122, 162, 0.22);
+  --glow-iris: 0 10px 34px rgba(167, 139, 250, 0.24), 0 0 0 1px rgba(167, 139, 250, 0.24);
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, "Liberation Mono", monospace;
+  --tracking-tight: -0.014em;
+  --tracking-wide: 0.16em;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 240ms;
+  --dur-slow: 420ms;
+
+  /* ---- Z -------------------------------------------------------------- */
+  --z-stage: 1;
+  --z-hud: 9998;
+  --z-panel: 10000;
+  --z-overlay: 10005;
+  --z-modal: 10025;
+  --z-toast: 10040;
+
+  /* ---- Focus ----------------------------------------------------------- */
+  --focus-ring: 0 0 0 2px rgba(255, 122, 162, 0.9), 0 0 0 5px rgba(255, 122, 162, 0.18);
 }
 
-*, *::before, *::after {
+/* ============================================================================
+   BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
   -webkit-user-select: none !important;
   -moz-user-select: none !important;
   -ms-user-select: none !important;
@@ -31,7 +127,9 @@
   user-drag: none !important;
 }
 
-input, textarea, [contenteditable="true"] {
+input,
+textarea,
+[contenteditable="true"] {
   -webkit-user-select: text !important;
   -moz-user-select: text !important;
   -ms-user-select: text !important;
@@ -47,14 +145,31 @@ img {
   pointer-events: auto;
 }
 
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
   overflow: hidden;
   background: var(--bg-dark);
   font-family: var(--font-sans);
+  font-size: 14px;
+  font-optical-sizing: auto;
   color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: var(--tracking-tight);
 }
 
+::selection {
+  background: rgba(255, 122, 162, 0.34);
+  color: #fff;
+}
+
+/* Ambient stage: a slow aurora behind the dot field. */
 .dot-field-container {
   position: fixed;
   inset: 0;
@@ -63,7 +178,11 @@ body {
   z-index: -2;
   pointer-events: none;
   overflow: hidden;
-  background-color: #0b0914;
+  background-color: #08060f;
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, rgba(94, 63, 168, 0.28), transparent 62%),
+    radial-gradient(100% 80% at 92% 8%, rgba(255, 122, 162, 0.14), transparent 60%),
+    radial-gradient(120% 100% at 50% 110%, rgba(52, 104, 168, 0.24), transparent 66%);
 }
 
 #dotFieldCanvas {
@@ -99,9 +218,15 @@ canvas {
   display: none;
 }
 
+/* Refined scrollbars everywhere. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -109,21 +234,43 @@ canvas {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color var(--dur-fast) ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 122, 162, 0.5);
+  background-clip: padding-box;
 }
 
-/* Global focus styles for accessibility */
+/* Accessible focus: soft sakura halo. */
+:focus {
+  outline: none;
+}
+
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
+a:focus-visible,
 [role="button"]:focus-visible,
 [tabindex="0"]:focus-visible {
-  outline: 2px solid var(--primary-accent);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-sm);
+}
+
+/* Honour reduced-motion at the base layer. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

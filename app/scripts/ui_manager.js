@@ -56,7 +56,7 @@ function addMessage(originalText, isUser, translationText = null, transliteratio
   // Play TTS button
   const playBtn = document.createElement('button');
   playBtn.className = 'message-action-btn tts-play';
-  playBtn.innerHTML = '🔊';
+  playBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   playBtn.title = 'Play TTS';
   playBtn.onclick = () => {
     const chunkText = Array.from(originalSpan.querySelectorAll('.sentence-chunk')).map(s => s.textContent).join(' ').trim();
@@ -70,7 +70,7 @@ function addMessage(originalText, isUser, translationText = null, transliteratio
   // Pause (Stop) TTS button
   const pauseBtn = document.createElement('button');
   pauseBtn.className = 'message-action-btn tts-pause';
-  pauseBtn.innerHTML = '⏹'; // Use stop square icon for clarity
+  pauseBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>'; // Use stop square icon for clarity
   pauseBtn.title = 'Stop TTS';
   pauseBtn.onclick = () => {
     if (typeof window.stopTTS === 'function') {
@@ -82,13 +82,13 @@ function addMessage(originalText, isUser, translationText = null, transliteratio
   // Copy Message button
   const copyBtn = document.createElement('button');
   copyBtn.className = 'message-action-btn copy-msg';
-  copyBtn.innerHTML = '📋';
+  copyBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
   copyBtn.title = 'Copy Text';
   copyBtn.onclick = () => {
     navigator.clipboard.writeText(originalText).then(() => {
       if (typeof trackEvent === 'function') trackEvent('message_copied');
       const oldHtml = copyBtn.innerHTML;
-      copyBtn.innerHTML = '✅';
+      copyBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       setTimeout(() => copyBtn.innerHTML = oldHtml, 2000);
     });
   };
@@ -96,7 +96,7 @@ function addMessage(originalText, isUser, translationText = null, transliteratio
   // Delete button
   const deleteBtn = document.createElement('button');
   deleteBtn.className = 'message-action-btn delete-msg';
-  deleteBtn.innerHTML = '🗑️';
+  deleteBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
   deleteBtn.title = 'Delete message';
   deleteBtn.onclick = () => {
     if (typeof window.deleteMessage === 'function') {
@@ -274,25 +274,25 @@ function createStreamingMessage(languageCode = 'en-US') {
   // Placeholder buttons (will be populated after streaming completes)
   const playBtn = document.createElement('button');
   playBtn.className = 'message-action-btn tts-play';
-  playBtn.innerHTML = '🔊';
+  playBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   playBtn.title = 'Play TTS';
   playBtn.style.opacity = '0.3'; // Dimmed until message is complete
   
   const pauseBtn = document.createElement('button');
   pauseBtn.className = 'message-action-btn tts-pause';
-  pauseBtn.innerHTML = '⏹';
+  pauseBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
   pauseBtn.title = 'Stop TTS';
   pauseBtn.style.opacity = '0.3';
   
   const copyBtn = document.createElement('button');
   copyBtn.className = 'message-action-btn copy-msg';
-  copyBtn.innerHTML = '📋';
+  copyBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
   copyBtn.title = 'Copy Text';
   copyBtn.style.opacity = '0.3';
   
   const deleteBtn = document.createElement('button');
   deleteBtn.className = 'message-action-btn delete-msg';
-  deleteBtn.innerHTML = '🗑️';
+  deleteBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
   deleteBtn.title = 'Delete message';
   deleteBtn.style.opacity = '0.3';
   
@@ -391,7 +391,7 @@ function finalizeStreamingMessage(streamObj, originalText, languageCode = 'en-US
     navigator.clipboard.writeText(originalText).then(() => {
       if (typeof trackEvent === 'function') trackEvent('message_copied');
       const oldHtml = copyBtn.innerHTML;
-      copyBtn.innerHTML = '✅';
+      copyBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       setTimeout(() => copyBtn.innerHTML = oldHtml, 2000);
     });
   };

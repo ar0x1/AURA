@@ -34,7 +34,7 @@
     }
 
     if (name === 'Gothic Mommyyyy' || name === 'Mommyyy' || name === 'Mommyy' || name === 'Mommy' || url.includes('bulaimodun_2') || url.includes('hemin_3') || url.includes('nengdai_2') || url.includes('lisailiu_3')) {
-      return { tag: '🤤 🍽️', class: 'tag-mommys', category: 'mommys', locked: !unlocked };
+      return { tag: 'Restricted', class: 'tag-mommys', category: 'mommys', locked: !unlocked };
     }
     if (url.includes('Azue%20Lane') || url.includes('Azue Lane') || name === 'Nozaria' || name === 'Lunavelle' || name === 'Virelya' || name === 'Fuku' || name === 'Yomii' || name === 'Rinn' || name === 'Fuku sama' || name === 'Fuku xhy' || url.includes('l2d00203') || url.includes('c_8018') || url.includes('c_9004') || url.includes('c_6001') || url.includes('c_8015') || url.includes('c_9999')) {
       return { tag: 'Azur Lane', class: 'tag-azur', category: 'azur', locked: !unlocked };
@@ -72,7 +72,7 @@
       const categoryName = currentFilter === 'azur' ? 'Azur Lane' : 'Mommy';
       noticeHtml = `
         <div class="model-gallery-locked-notice">
-          <span class="notice-icon">🔒</span>
+          <span class="notice-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <span><strong>${categoryName} Section Locked:</strong> You can view all character previews, but selecting a character requires entering the access code.</span>
         </div>
       `;
@@ -99,11 +99,11 @@
         <div class="model-card ${isActive ? 'active' : ''} ${meta.locked ? 'locked' : ''}" data-url="${m.url}" data-name="${name}" data-category="${meta.category}" data-locked="${meta.locked ? 'true' : 'false'}">
           <div class="model-card-thumb-wrapper">
             <img class="model-thumb" src="${img}" alt="${name}" loading="lazy" onerror="this.src='assets/hiyori.png'">
-            ${meta.locked ? '<div class="model-card-locked-badge">🔒 Passcode</div>' : (isActive ? '<div class="model-card-active-badge">✓ Active</div>' : '')}
+            ${meta.locked ? '<div class="model-card-locked-badge">Passcode</div>' : (isActive ? '<div class="model-card-active-badge">✓ Active</div>' : '')}
           </div>
           <div class="model-card-info">
             <div class="model-name">${name}</div>
-            <span class="model-tag ${meta.class}">${meta.tag} ${meta.locked ? '🔒' : ''}</span>
+            <span class="model-tag ${meta.class}">${meta.tag}</span>
           </div>
         </div>
       `;

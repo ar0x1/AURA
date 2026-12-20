@@ -76,7 +76,7 @@
           if (!lockBadge) {
             lockBadge = document.createElement('div');
             lockBadge.className = 'landing-character-lock';
-            lockBadge.innerHTML = '🔒 Locked';
+            lockBadge.innerHTML = 'Locked';
             card.appendChild(lockBadge);
           }
         } else {

@@ -350,21 +350,22 @@ function setCachedAudio(key, buffer) {
 // Fish Audio Text-to-Speech proxy endpoint
 app.all(['/api/tts/fish', '/api/tts', '/api/tts/stream'], async (req, res) => {
   try {
+    const payloadSource = req.method === 'GET' ? req.query : req.body;
+    let { text, emotion, reference_id, model, format, enable_emotion = true } = payloadSource || {};
+
+    // Validate the request before configuration so clients get a precise error.
+    if (!text || typeof text !== 'string') {
+      return res.status(400).json({
+        error: 'Text is required for TTS synthesis.',
+        code: 'INVALID_TEXT'
+      });
+    }
+
     const apiKey = process.env.FISH_AUDIO_API_KEY;
     if (!apiKey || !apiKey.trim()) {
       return res.status(503).json({
         error: 'Fish Audio API key is not configured on the server. Please set FISH_AUDIO_API_KEY in the server environment.',
         code: 'API_KEY_MISSING'
-      });
-    }
-
-    const payloadSource = req.method === 'GET' ? req.query : req.body;
-    let { text, emotion, reference_id, model, format, enable_emotion = true } = payloadSource || {};
-
-    if (!text || typeof text !== 'string') {
-      return res.status(400).json({
-        error: 'Text is required for TTS synthesis.',
-        code: 'INVALID_TEXT'
       });
     }
 

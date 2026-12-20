@@ -336,7 +336,7 @@
     const btn = msgEl.querySelector('.message-action-btn.play-msg, .message-audio-btn');
     if (btn) {
       btn.classList.toggle('playing', isPlaying);
-      btn.innerHTML = isPlaying ? '⏹' : '🔊';
+      btn.innerHTML = isPlaying ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>' : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
       btn.title = isPlaying ? 'Stop Voice' : 'Play Voice';
     }
   }
@@ -721,14 +721,14 @@
     try {
       // Force play even if enableVoice toggle was unchecked
       await playTTS(previewText, 'en-US', null, 0, null, true, 'happy', true);
-      if (statusEl) statusEl.textContent = 'Playing AURA voice preview! 🔊';
+      if (statusEl) statusEl.textContent = 'Playing AURA voice preview…';
     } catch (e) {
       console.error('[FishAudio] Preview error:', e);
       if (statusEl) statusEl.textContent = 'Preview error: ' + (e?.message || 'Check connection.');
     } finally {
       if (previewBtn) {
         previewBtn.disabled = false;
-        previewBtn.textContent = "🔊 Test AURA Voice";
+        previewBtn.textContent = "Test AURA Voice";
       }
     }
   }

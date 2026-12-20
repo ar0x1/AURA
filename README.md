@@ -172,6 +172,18 @@ AURA/
 └── LICENSE       # MIT-0 license
 ```
 
+### Interface & theming
+
+The companion UI is built from a small design-system layer on top of the original component styles:
+
+| File | Role |
+|---|---|
+| `app/styles/tokens.css` | Palette, glass surfaces, radii, elevation, motion, and type tokens |
+| `app/styles/aurora.css` | The aurora skin: HUD, composer, transcript, settings drawer, overlays, landing |
+| `app/styles/chat.css`… | Per-component layout and behaviour hooks (structure, states, geometry) |
+
+Re-skinning AURA is mostly a matter of editing the tokens — change `--sakura`, `--iris`, `--ice`, or the glass surfaces and the whole interface follows. Every element identifier, state class, and API used by the scripts is unchanged.
+
 ## `07` — Contribute
 
 Ideas, bug reports, and pull requests are welcome.
