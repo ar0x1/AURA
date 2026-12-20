@@ -50,11 +50,15 @@
     <link rel="icon" type="image/png" href="favicon.png">
 
     <!-- Live2D & App Scripts (unchanged) -->
+    <!-- Live2D runtime, served locally so the character never depends on a CDN.
+         pixi-live2d-display is pinned to 0.3.1 (the PixiJS 5 line) and to its
+         Cubism-4-only build: the floating CDN tag resolved to 0.4.0, which needs
+         PixiJS 6, and the full 0.3.1 bundle also demands the retired Cubism 2
+         runtime. Every model AURA ships is a Cubism 4 .model3.json. -->
     <script src="live2dcubismcore.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/dylanNew/live2d/webgl/Live2D/lib/live2d.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/pixi.js@5.3.3/dist/pixi.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display/dist/index.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.10.6/dayjs.min.js"></script>
+    <script src="vendor/pixi.min.js"></script>
+    <script src="vendor/pixi-live2d-display-cubism4.min.js"></script>
+    <script src="vendor/dayjs.min.js"></script>
     <link rel="stylesheet" href="styles/tokens.css">
     <link rel="stylesheet" href="styles/chat.css">
     <link rel="stylesheet" href="styles/PromptBar.css">

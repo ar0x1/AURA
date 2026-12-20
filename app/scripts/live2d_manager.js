@@ -23,7 +23,21 @@ async function loadModel(modelUrl) {
       debugLog('Redirecting Shuna model to clean /api/model/shuna endpoint', 'info');
     }
 
+    // Fail with something readable instead of a TypeError deep in the loader.
+    const live2dRuntime = window.PIXI && window.PIXI.live2d && window.PIXI.live2d.Live2DModel;
+    if (!live2dRuntime || typeof live2dRuntime.from !== 'function') {
+      throw new Error('the Live2D runtime is missing (pixi.js or pixi-live2d-display failed to load)');
+    }
+    if (/model3\.json/i.test(String(loadUrl)) && !window.Live2DCubismCore) {
+      throw new Error('the Cubism 4 core is missing (live2dcubismcore.js failed to load)');
+    }
+
     const model = await PIXI.live2d.Live2DModel.from(loadUrl);
+    if (!model) {
+      // pixi-live2d-display resolves to null when it cannot build a model from
+      // the URL — usually a blocked/unreachable model file rather than bad code.
+      throw new Error('the model files could not be read from ' + loadUrl);
+    }
     debugLog('New model loaded successfully', 'info');
 
     currentModel = model;

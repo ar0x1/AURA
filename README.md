@@ -189,6 +189,15 @@ drive almost everything, and `minimal.css` keeps every legacy accent variable
 pinned to a neutral so nothing drifts back into colour. Every element
 identifier, state class, and API used by the scripts is unchanged.
 
+#### Runtime assets
+
+The Live2D runtime is served from `app/vendor/` instead of a CDN: PixiJS 5.3.3,
+the Cubism-4 build of pixi-live2d-display 0.3.1, and dayjs 1.10.6 (all MIT), plus
+the Cubism core at `app/live2dcubismcore.js`. Pinning these matters — the
+floating CDN tag used to pull pixi-live2d-display 0.4.x, which needs PixiJS 6 and
+leaves every character failing to load. Character *art* still comes from the
+remote model URLs in `app/scripts/model_config.js`.
+
 #### Performance
 
 The stage is deliberately still: no dot grid, no drifting petals, no canvas

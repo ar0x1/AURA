@@ -379,11 +379,20 @@ async function initModels() {
     }
   }
 
-  // Fire and forget Live2D parsing so it doesn't block the serial boot chain
-  loadModel(initialModelUrl).then(() => {
+  // Fire and forget Live2D parsing so it doesn't block the serial boot chain.
+  // If the remembered model is gone (host dead, custom model removed) fall back
+  // to the default companion once before reporting a failure.
+  loadModel(initialModelUrl).catch(error => {
+    debugError('Failed to load initial Live2D model', error, { url: initialModelUrl });
+    if (initialModelUrl !== defaultModelUrl) {
+      debugLog('Falling back to the default model.', 'warn');
+      return loadModel(defaultModelUrl);
+    }
+    throw error;
+  }).then(() => {
     debugLog('Initial Live2D model loaded successfully.', 'info');
   }).catch(error => {
-    debugError('Failed to load initial Live2D model', error, { url: initialModelUrl });
+    debugError('Failed to load initial Live2D model after fallback', error, { url: defaultModelUrl });
     if (typeof addMessage === 'function') addMessage(`Sorry, I couldn't load the initial character model (${error.message}).`, false);
   });
   
