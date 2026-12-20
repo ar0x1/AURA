@@ -96,7 +96,7 @@ Create a `.env` file in the project root. Add only the keys for the services you
 NVIDIA_API_KEY=your_nvidia_api_key
 GEMINI_API_KEY=your_gemini_api_key
 
-# Required for Fish Audio voice generation
+# Signature voice (optional — without it AURA speaks with the device voice)
 FISH_AUDIO_API_KEY=your_fish_audio_api_key
 
 # Optional overrides
@@ -107,6 +107,8 @@ FISH_AUDIO_API_KEY=your_fish_audio_api_key
 ```
 
 The browser-side OpenRouter integration uses its own API-key and model settings in the app. It supports a primary model and up to two fallback models.
+
+**Voice:** `FISH_AUDIO_API_KEY` enables the signature Fish Audio voice. It is optional — if the key is missing (or the upstream call fails, or the page is offline) speech automatically falls back to the browser's built-in speech engine, so AURA is never silent. The Voice & Audio settings row says which voice is in use, and `GET /api/tts/status` reports whether the server voice is configured without exposing the key.
 
 > **Keep your keys private.** Never commit `.env` or post API keys in issues, screenshots, or logs.
 

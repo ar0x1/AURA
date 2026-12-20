@@ -17,6 +17,13 @@
   // Active sentence queue identifier (incremented to instantly invalidate previous queues)
   let activeQueueId = 0;
 
+  // Device-voice fallback state (used when the server has no Fish Audio key).
+  let browserSpeechToken = 0;
+  let browserSpeechPending = null;
+  let browserSpeechMouthFrame = null;
+  let browserSpeechLang = 'en-US';
+  let browserSpeechVoice = null;
+
   // Client-side cache for synthesized sentence blobs to eliminate latency for repeats
   const clientBlobCache = new Map();
   const MAX_CLIENT_CACHE = 80;
@@ -261,6 +268,170 @@
     setMouthOpen(0);
   }
 
+  // ---------------------------------------------------------------------------
+  // Device-voice fallback
+  //
+  // The signature voice runs through Fish Audio, which needs FISH_AUDIO_API_KEY
+  // on the server. When that key is missing — or the upstream call fails — the
+  // old code just returned null and the app went silent. Falling back to the
+  // browser's own speech engine means AURA always has a voice, and the reason
+  // is reported in the TTS settings row instead of disappearing.
+  // ---------------------------------------------------------------------------
+
+  function browserSpeechAvailable() {
+    return typeof window.speechSynthesis !== 'undefined'
+      && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+
+  function pickBrowserVoice(lang) {
+    if (!browserSpeechAvailable()) return null;
+    let voices = [];
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (_) { return null; }
+    if (!voices.length) return null;
+    const want = String(lang || 'en-US').toLowerCase();
+    const base = want.slice(0, 2);
+    return voices.find(v => (v.lang || '').toLowerCase() === want)
+      || voices.find(v => (v.lang || '').toLowerCase().startsWith(base))
+      || voices.find(v => /^en[-_](us|gb)/i.test(v.lang || ''))
+      || voices[0] || null;
+  }
+
+  function startBrowserMouth() {
+    if (browserSpeechMouthFrame) return;
+    const startedAt = performance.now();
+    const tick = () => {
+      if (!window.isCurrentlySpeaking) {
+        browserSpeechMouthFrame = null;
+        setMouthOpen(0);
+        return;
+      }
+      const t = (performance.now() - startedAt) / 1000;
+      const wave = Math.sin(t * 13) * 0.3 + Math.sin(t * 21) * 0.18 + 0.38;
+      setMouthOpen(Math.max(0, Math.min(0.7, wave)));
+      browserSpeechMouthFrame = requestAnimationFrame(tick);
+    };
+    browserSpeechMouthFrame = requestAnimationFrame(tick);
+  }
+
+  function stopBrowserMouth() {
+    if (browserSpeechMouthFrame) {
+      cancelAnimationFrame(browserSpeechMouthFrame);
+      browserSpeechMouthFrame = null;
+    }
+    setMouthOpen(0);
+  }
+
+  function cancelBrowserSpeech() {
+    browserSpeechToken++;
+    if (browserSpeechAvailable()) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    stopBrowserMouth();
+    const pending = browserSpeechPending;
+    browserSpeechPending = null;
+    if (pending) { try { pending(); } catch (_) {} }
+  }
+
+  function pauseBrowserSpeech() {
+    if (!browserSpeechAvailable()) return false;
+    try {
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function resumeBrowserSpeech() {
+    if (!browserSpeechAvailable()) return false;
+    try {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  // Speaks one line with the device voice. Resolves true when it was audible.
+  function speakWithBrowserVoice(text) {
+    if (!browserSpeechAvailable()) return Promise.resolve(false);
+    const clean = cleanTextForTTS(text);
+    if (!clean) return Promise.resolve(false);
+
+    // Voices load asynchronously in Chromium; refresh the pick when they arrive.
+    try {
+      if (!browserSpeechVoice) browserSpeechVoice = pickBrowserVoice(browserSpeechLang);
+      if (!window.__auraVoicesWarmed) {
+        window.__auraVoicesWarmed = true;
+        window.speechSynthesis.addEventListener('voiceschanged', () => {
+          browserSpeechVoice = pickBrowserVoice(browserSpeechLang);
+        });
+      }
+    } catch (_) {}
+
+    return new Promise((resolve) => {
+      const utter = new SpeechSynthesisUtterance(clean);
+      const voice = browserSpeechVoice || pickBrowserVoice(browserSpeechLang);
+      if (voice) utter.voice = voice;
+      utter.lang = (voice && voice.lang) || browserSpeechLang;
+      utter.rate = 1;
+      utter.pitch = 1;
+      const volume = typeof window.ttsVolume === 'number' && !isNaN(window.ttsVolume) ? window.ttsVolume : 1;
+      utter.volume = Math.max(0, Math.min(1, volume));
+
+      let settled = false;
+      let startWatchdog = null;
+      const done = (spoke) => {
+        if (settled) return;
+        settled = true;
+        if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }
+        if (browserSpeechPending === done) browserSpeechPending = null;
+        window.ttsLastVoice = 'browser';
+        window.isCurrentlySpeaking = false;
+        stopBrowserMouth();
+        if (activeMessageId) updateMessageAudioButtonUI(activeMessageId, false);
+        resolve(spoke);
+      };
+
+      utter.onstart = () => {
+        window.isCurrentlySpeaking = true;
+        if (activeMessageId) updateMessageAudioButtonUI(activeMessageId, true);
+        startBrowserMouth();
+      };
+      utter.onend = () => done(true);
+      utter.onerror = (event) => {
+        if (event && event.error && event.error !== 'canceled' && event.error !== 'interrupted') {
+          console.warn('[TTS] Device voice error:', event.error);
+        }
+        done(event ? event.error !== 'synthesis-failed' : false);
+      };
+
+      browserSpeechPending = done;
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        console.warn('[TTS] Device voice could not start:', err);
+        done(false);
+        return;
+      }
+
+      // A device with no installed voices never fires start/end. Do not let that
+      // stall the chat turn: treat it as handled after a short grace period.
+      startWatchdog = setTimeout(() => {
+        startWatchdog = null;
+        if (settled) return;
+        let speaking = false;
+        try { speaking = !!window.speechSynthesis.speaking; } catch (_) {}
+        if (!speaking) {
+          console.warn('[TTS] Device voice produced no audio (no voices installed?)');
+          done(true);
+        }
+      }, 2500);
+    });
+  }
+
   // Stops currently playing TTS audio and resets playback state.
   // notify=false is used internally when replacing a queue, not ending the chat turn.
   function stopTTS(notify = true) {
@@ -270,6 +441,7 @@
       activeFetchController = null;
     }
     stopLipSync();
+    cancelBrowserSpeech();
 
     const audioToStop = currentAudio;
     if (audioToStop) {
@@ -312,10 +484,22 @@
       if (activeMessageId) {
         updateMessageAudioButtonUI(activeMessageId, false);
       }
+      return;
+    }
+    if (pauseBrowserSpeech()) {
+      window.isCurrentlySpeaking = false;
+      stopBrowserMouth();
+      if (activeMessageId) updateMessageAudioButtonUI(activeMessageId, false);
     }
   }
 
   function resumeTTS() {
+    if (resumeBrowserSpeech()) {
+      window.isCurrentlySpeaking = true;
+      startBrowserMouth();
+      if (activeMessageId) updateMessageAudioButtonUI(activeMessageId, true);
+      return;
+    }
     if (currentAudio && currentAudio.paused) {
       currentAudio.play().then(() => {
         window.isCurrentlySpeaking = true;
@@ -424,6 +608,7 @@
       const finish = () => {
         if (isResolved) return;
         isResolved = true;
+        window.ttsLastVoice = 'server';
         if (currentAudioFinish === finish) currentAudioFinish = null;
         if (currentAudio === audio) currentAudio = null;
         if (currentAudioUrl === blobUrl) currentAudioUrl = null;
@@ -526,6 +711,10 @@
           if (queueId !== activeQueueId) return;
           if (blob && blob.size > 0 && window.enableVoice !== false) {
             await playAudioBlob(blob);
+          } else if (window.enableVoice !== false) {
+            // Keep the sentence audible with the device voice instead of skipping it.
+            await speakWithBrowserVoice(item.text);
+            if (queueId !== activeQueueId) return;
           }
           if (queueId !== activeQueueId) return;
           if (queue[0] === item) queue.shift();
@@ -631,6 +820,8 @@
       return;
     }
 
+    if (languageCode) browserSpeechLang = languageCode;
+
     // Stop previous speech without prematurely completing this turn.
     stopTTS(false);
     const queueId = ++activeQueueId;
@@ -685,6 +876,12 @@
 
         if (blob && blob.size > 0) {
           await playAudioBlob(blob);
+        } else {
+          // Server voice unavailable (no API key, upstream error, offline).
+          // Speak this and the remaining sentences with the device voice rather
+          // than dropping the turn silently.
+          await speakWithBrowserVoice(chunks.slice(i).join(' '));
+          break;
         }
       }
     } catch (err) {
@@ -721,7 +918,11 @@
     try {
       // Force play even if enableVoice toggle was unchecked
       await playTTS(previewText, 'en-US', null, 0, null, true, 'happy', true);
-      if (statusEl) statusEl.textContent = 'Playing AURA voice preview…';
+      if (statusEl) {
+        statusEl.textContent = window.ttsLastVoice === 'browser'
+          ? 'Played with your device voice — the server has no Fish Audio key.'
+          : 'Playing AURA voice preview…';
+      }
     } catch (e) {
       console.error('[FishAudio] Preview error:', e);
       if (statusEl) statusEl.textContent = 'Preview error: ' + (e?.message || 'Check connection.');
@@ -771,5 +972,31 @@
   // Global speaking flags
   window.isCurrentlySpeaking = false;
   window.enableVoice = true;
+  window.ttsLastVoice = null;
+
+  // Ask the server once whether the signature voice is configured, so the UI can
+  // say why the device voice is being used instead of failing silently.
+  function probeTTSServer() {
+    if (typeof fetch !== 'function') return;
+    fetch('/api/tts/status', { method: 'GET' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(info => {
+        if (!info) return;
+        window.ttsServerConfigured = !!info.configured;
+        if (info.configured) return;
+        const statusEl = document.getElementById('ttsPreviewStatus');
+        if (statusEl) {
+          statusEl.textContent = browserSpeechAvailable()
+            ? 'Server voice key missing — AURA will speak with your device voice.'
+            : 'No voice available: add FISH_AUDIO_API_KEY to the server, and this browser has no speech engine.';
+        }
+        if (typeof debugLog === 'function') {
+          debugLog('Fish Audio key is not configured; using the device voice for TTS.', 'warn');
+        }
+      })
+      .catch(() => {});
+  }
+  window.refreshTTSStatus = probeTTSServer;
+  probeTTSServer();
 
 })();
