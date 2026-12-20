@@ -6,79 +6,80 @@
    ========================================================================== */
 
 :root {
-  /* ---- Core palette ---------------------------------------------------- */
-  --aura-void: #06050d;
-  --aura-night: #0b0917;
-  --aura-abyss: #100d1e;
-  --aura-surface: #161226;
-  --aura-elevated: #1d1830;
+  /* ---- Core palette ----------------------------------------------------
+     A quiet greyscale ladder. Every legacy token name is preserved (and now
+     resolves to a neutral) so components that still reference --sakura or
+     --iris simply become monochrome instead of shouting. */
+  --aura-void: #0a0a0b;
+  --aura-night: #0e0e10;
+  --aura-abyss: #121214;
+  --aura-surface: #17171a;
+  --aura-elevated: #1d1d21;
 
-  --sakura: #ff7aa2;
-  --sakura-deep: #ff5b8d;
-  --sakura-soft: #ffb3c9;
-  --iris: #a78bfa;
-  --iris-deep: #8b6cf6;
-  --ice: #7fd4ff;
-  --mint: #6ee7c7;
-  --amber: #ffcf87;
-  --danger: #ff6b81;
-  --success: #5ee6a8;
+  --sakura: #ececee;
+  --sakura-deep: #ffffff;
+  --sakura-soft: #d6d6da;
+  --iris: #c9c9d1;
+  --iris-deep: #b3b3bd;
+  --ice: #d2d2d8;
+  --mint: #9cc7b1;
+  --amber: #d6c39b;
+  --danger: #e0838a;
+  --success: #8fc7a8;
 
-  --text-main: #f7f4ff;
-  --text-soft: #ddd6f3;
-  --text-muted: #9c94ba;
-  --text-faint: #6f6889;
+  --text-main: #ececee;
+  --text-soft: #c7c7cf;
+  --text-muted: #8c8c95;
+  --text-faint: #67676f;
 
   /* ---- Legacy aliases (kept for existing components) ------------------- */
   --maya-blue: var(--ice);
   --blush-pink: var(--sakura);
-  --primary-accent: var(--sakura);
-  --primary-glow: rgba(255, 122, 162, 0.4);
-  --secondary-accent: var(--iris);
+  --primary-accent: #ececee;
+  --primary-glow: rgba(236, 236, 238, 0.1);
+  --secondary-accent: #b3b3bd;
   --anime-cyan: var(--ice);
   --bg-dark: var(--aura-void);
-  --chatbox-bg-opacity: 0.86;
-  --message-bg-opacity: 0.5;
+  --chatbox-bg-opacity: 0.98;
+  --message-bg-opacity: 1;
   --chatbox-font-size: 14px;
-  --chatbox-radius: 16px;
+  --chatbox-radius: 12px;
 
-  /* ---- Glass surfaces -------------------------------------------------- */
-  --glass-bg: rgba(16, 13, 30, var(--chatbox-bg-opacity, 0.86));
-  --glass-bg-strong: rgba(13, 10, 24, 0.92);
-  --glass-bg-soft: rgba(28, 23, 48, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-border-strong: rgba(255, 255, 255, 0.16);
-  --glass-border-hover: rgba(255, 122, 162, 0.42);
-  --hairline: rgba(255, 255, 255, 0.07);
-  --hairline-strong: rgba(255, 255, 255, 0.13);
+  /* ---- Surfaces -------------------------------------------------------- */
+  --glass-bg: #141416;
+  --glass-bg-strong: #161618;
+  --glass-bg-soft: #1a1a1d;
+  --glass-border: #26262a;
+  --glass-border-strong: #33333a;
+  --glass-border-hover: #4a4a53;
+  --hairline: #202024;
+  --hairline-strong: #2c2c32;
 
-  /* ---- Gradients ------------------------------------------------------- */
-  --grad-primary: linear-gradient(135deg, #ff9ab8 0%, #c39bff 52%, #8fd8ff 100%);
-  --grad-primary-strong: linear-gradient(135deg, #ff7aa2 0%, #a78bfa 100%);
-  --grad-title: linear-gradient(120deg, #ffe9f2 0%, #ff9ab8 26%, #c39bff 58%, #8fd8ff 100%);
-  --grad-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
-  --grad-sheen: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.16) 45%, transparent 70%);
-  --grad-aurora: radial-gradient(60% 60% at 18% 20%, rgba(167, 139, 250, 0.35), transparent 70%),
-                 radial-gradient(50% 55% at 82% 18%, rgba(255, 122, 162, 0.28), transparent 72%),
-                 radial-gradient(60% 60% at 50% 92%, rgba(127, 212, 255, 0.22), transparent 70%);
+  /* ---- Flat fills (former gradients) ----------------------------------- */
+  --grad-primary: #ececee;
+  --grad-primary-strong: #ececee;
+  --grad-title: #ececee;
+  --grad-surface: #17171a;
+  --grad-sheen: none;
+  --grad-aurora: none;
 
   /* ---- Radii ----------------------------------------------------------- */
-  --r-xs: 8px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
-  --r-xl: 24px;
-  --r-2xl: 32px;
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-2xl: 16px;
   --r-pill: 999px;
 
-  /* ---- Elevation ------------------------------------------------------- */
-  --shadow-xs: 0 2px 6px rgba(3, 2, 9, 0.35);
-  --shadow-sm: 0 6px 18px rgba(3, 2, 9, 0.4);
-  --shadow-md: 0 16px 40px rgba(3, 2, 9, 0.5);
-  --shadow-lg: 0 30px 80px rgba(2, 1, 6, 0.62);
-  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --glow-sakura: 0 10px 34px rgba(255, 122, 162, 0.22), 0 0 0 1px rgba(255, 122, 162, 0.22);
-  --glow-iris: 0 10px 34px rgba(167, 139, 250, 0.24), 0 0 0 1px rgba(167, 139, 250, 0.24);
+  /* ---- Elevation: neutral, no colour ---------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+  --shadow-inset: none;
+  --glow-sakura: none;
+  --glow-iris: none;
 
   /* ---- Type ------------------------------------------------------------ */
   --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -87,15 +88,15 @@
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, SFMono-Regular,
     Menlo, Consolas, "Liberation Mono", monospace;
-  --tracking-tight: -0.014em;
-  --tracking-wide: 0.16em;
+  --tracking-tight: -0.011em;
+  --tracking-wide: 0.12em;
 
-  /* ---- Motion ---------------------------------------------------------- */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --dur-fast: 140ms;
-  --dur-mid: 240ms;
-  --dur-slow: 420ms;
+  /* ---- Motion: short and quiet ----------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 110ms;
+  --dur-mid: 170ms;
+  --dur-slow: 240ms;
 
   /* ---- Z -------------------------------------------------------------- */
   --z-stage: 1;
@@ -106,7 +107,7 @@
   --z-toast: 10040;
 
   /* ---- Focus ----------------------------------------------------------- */
-  --focus-ring: 0 0 0 2px rgba(255, 122, 162, 0.9), 0 0 0 5px rgba(255, 122, 162, 0.18);
+  --focus-ring: 0 0 0 2px rgba(236, 236, 238, 0.85), 0 0 0 4px rgba(236, 236, 238, 0.14);
 }
 
 /* ============================================================================
@@ -167,34 +168,6 @@ body {
 ::selection {
   background: rgba(255, 122, 162, 0.34);
   color: #fff;
-}
-
-/* Ambient stage: a slow aurora behind the dot field. */
-.dot-field-container {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
-  background-color: #08060f;
-  /* Static aurora field: painted once, never animated. */
-  background-image:
-    radial-gradient(78% 62% at 16% -6%, rgba(120, 82, 208, 0.34), transparent 66%),
-    radial-gradient(64% 54% at 92% 2%, rgba(255, 122, 162, 0.2), transparent 64%),
-    radial-gradient(70% 58% at 82% 92%, rgba(127, 212, 255, 0.16), transparent 66%),
-    radial-gradient(90% 78% at 18% 104%, rgba(88, 56, 168, 0.26), transparent 68%),
-    linear-gradient(180deg, #0a0817 0%, #070610 58%, #06050d 100%);
-}
-
-#dotFieldCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  pointer-events: none;
 }
 
 .bg-layer {

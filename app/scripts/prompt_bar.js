@@ -241,6 +241,12 @@
       const field = document.getElementById('promptBarField');
       if (!canvas || !field) return;
 
+      // The minimal composer is flat: no particle sparkles behind the input.
+      if (canvas.dataset.disabled === 'true') return;
+      canvas.dataset.disabled = 'true';
+      canvas.style.display = 'none';
+      return;
+
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 

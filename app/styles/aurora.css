@@ -17,21 +17,10 @@
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
-   01 · AMBIENT STAGE
+   01 · STAGE
+   The stage is a flat, quiet surface. The character, the conversation and the
+   composer are the only things that should draw the eye.
    ------------------------------------------------------------------------- */
-
-/* The aurora wash lives in the (static) stage background instead of an
-   animated, blurred full-screen layer — same look, zero per-frame cost.
-   The colour field itself is defined on .dot-field-container in tokens.css. */
-
-/* Soft vignette so the character always reads against the field. */
-.dot-field-container::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(115% 85% at 50% 38%, transparent 38%, rgba(3, 2, 9, 0.55) 100%);
-}
 
 /* ---------------------------------------------------------------------------
    02 · HUD — CONTROL DOCK + CLOCK
@@ -4245,37 +4234,4 @@ body:has(#settingsPanel.visible) .settings-button {
   padding: 1px;
   background: linear-gradient(135deg, rgba(255, 138, 173, 0.55), rgba(167, 139, 250, 0.32) 45%, rgba(127, 212, 255, 0.28) 70%, rgba(255, 255, 255, 0.04) 100%);
   opacity: 0.5;
-}
-
-/* Keep the dot stage in its own paint context so pointer movement never
-   invalidates the page around it. */
-.dot-field-container {
-  contain: layout paint style;
-  /* Without this the stage is not a stacking context, so the interactive
-     canvas below competed with the WebGL character canvas page-wide and lost. */
-  isolation: isolate;
-}
-
-#dotFieldCanvas {
-  will-change: auto;
-}
-
-#dotFieldOverlay,
-#dotFieldGlow {
-  will-change: transform;
-}
-
-/* Cursor glow: a small, static-gradient div moved by transform. The old
-   full-screen SVG had to repaint the whole stage on every pointer frame. */
-#dotFieldGlow {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-9999px, -9999px, 0);
-  background: radial-gradient(circle at 50% 50%, rgba(18, 15, 23, 0.72) 0%, rgba(18, 15, 23, 0.34) 44%, rgba(18, 15, 23, 0) 74%);
 }

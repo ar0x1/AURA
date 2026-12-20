@@ -1,0 +1,1219 @@
+/* ============================================================================
+   AURA — MINIMAL SKIN
+   Loaded after every other stylesheet. The earlier layers still own layout and
+   behaviour; this file removes the neon glassmorphism (gradients, glows,
+   frosted blur, ambient animation) and repaints the interface as a quiet,
+   flat, greyscale system with one neutral "white" primary action.
+
+   Palette
+     stage      #0a0a0b
+     surface    #131315
+     surface-2  #191a1c
+     line       #26262a
+     text       #ececee
+     muted      #8c8c95
+   ========================================================================== */
+
+:root {
+  --m-bg: #0a0a0b;
+  --m-surface: #131315;
+  --m-surface-2: #191a1c;
+  --m-surface-3: #202024;
+  --m-line: #26262a;
+  --m-line-strong: #33333a;
+  --m-text: #ececee;
+  --m-muted: #8c8c95;
+  --m-faint: #67676f;
+  --m-ink: #0a0a0b;
+  --m-radius: 12px;
+  --m-radius-sm: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   01 · FLATTEN
+   ------------------------------------------------------------------------- */
+
+/* No glow, no colour bloom, no frosted blur anywhere. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Kill every decorative gradient. Real imagery (background library, selects
+   with chevron icons, images) is excluded. */
+*:not(.bg-layer):not(select):not(option):not(img):not(canvas):not(video) {
+  background-image: none !important;
+}
+
+/* Gradient-clipped text has no gradient to clip to any more. */
+#time,
+.landing-title,
+.landing-title span {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--m-text) !important;
+  filter: none !important;
+}
+
+/* Decorative motion is gone; only functional state changes animate. */
+#colon,
+.hud-dock::before,
+.nowtime::before,
+.settings-category-label::before,
+.prompt-bar__field::after,
+.prompt-bar__field::before,
+.prompt-bar-history::before,
+.chat-sidebar::before,
+.settings-panel::before,
+.message-actions::before {
+  content: none !important;
+  animation: none !important;
+}
+
+.hud-dock,
+.nowtime,
+.mic-modal-icon-glow,
+.landing-hero-img,
+.landing-sakura-container,
+.landing-sakura-petal,
+.prompt-bar__sparks {
+  animation: none !important;
+}
+
+.prompt-bar__sparks,
+.landing-sakura-petal {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  transition-duration: 120ms !important;
+  transition-timing-function: var(--ease-out) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   02 · STAGE
+   ------------------------------------------------------------------------- */
+
+body {
+  background: var(--m-bg) !important;
+  color: var(--m-text);
+  letter-spacing: -0.011em;
+}
+
+.bg-layer {
+  opacity: var(--bg-image-opacity, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   03 · HUD — clock + control dock
+   ------------------------------------------------------------------------- */
+
+.nowtime,
+.hud-dock {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius);
+  box-shadow: none !important;
+}
+
+.nowtime {
+  padding: 8px 12px;
+}
+
+.nowtime-localtime {
+  font-size: 9px !important;
+  letter-spacing: 0.14em !important;
+  color: var(--m-faint) !important;
+}
+
+#time {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: var(--m-text) !important;
+}
+
+#colon {
+  color: var(--m-faint) !important;
+  animation: none !important;
+}
+
+.hud-dock {
+  padding: 4px;
+  gap: 2px;
+}
+
+.hud-dock .settings-button,
+.hud-dock .fullscreen-button {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--m-radius-sm);
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--m-muted) !important;
+}
+
+.hud-dock .settings-button:hover,
+.hud-dock .fullscreen-button:hover {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+  transform: none !important;
+}
+
+.hud-dock .settings-button.is-open {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.hud-dock .status-dot,
+.hud-dock .hud-status-dot {
+  background: var(--m-faint) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   04 · TOOLBAR CHIPS (Chats / Conversation / New)
+   ------------------------------------------------------------------------- */
+
+.prompt-bar-btn,
+.prompt-bar-history-toggle,
+.new-chat-btn {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  color: var(--m-muted) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  padding: 7px 12px !important;
+  transform: none !important;
+}
+
+.prompt-bar-btn:hover,
+.prompt-bar-history-toggle:hover,
+.new-chat-btn:hover {
+  background: var(--m-surface-3) !important;
+  border-color: var(--m-line-strong) !important;
+  color: var(--m-text) !important;
+  transform: none !important;
+}
+
+.prompt-bar-btn:active,
+.prompt-bar-history-toggle:active,
+.new-chat-btn:active {
+  background: var(--m-surface-3) !important;
+  transform: none !important;
+}
+
+.prompt-bar-btn svg,
+.prompt-bar-history-toggle svg,
+.new-chat-btn svg {
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------------------
+   05 · CONVERSATION
+   ------------------------------------------------------------------------- */
+
+.chat-container {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.transcript-panel,
+.prompt-bar-history {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius);
+}
+
+.prompt-bar-history .chat-history-title,
+.prompt-bar-history-title {
+  color: var(--m-faint) !important;
+  letter-spacing: 0.12em !important;
+  font-size: 10px !important;
+}
+
+/* Assistant lines read as text, the user speaks in a bubble. */
+.model-message {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+  color: var(--m-text);
+  line-height: 1.62;
+}
+
+.user-message {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) var(--m-radius) var(--m-radius-sm) var(--m-radius);
+  color: var(--m-text) !important;
+  padding: 9px 13px !important;
+}
+
+.message {
+  font-size: 14px;
+}
+
+.message-transliteration-text,
+.message-translation-text,
+.message-original-text {
+  color: var(--m-muted) !important;
+}
+
+.message-transliteration-text,
+.message-translation-text {
+  border-left: 1px solid var(--m-line-strong) !important;
+  padding-left: 10px;
+  background: transparent !important;
+}
+
+.sentence-highlight,
+.sentence-chunk {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: var(--m-text) !important;
+  border-radius: 3px;
+}
+
+.summary-cutoff-marker,
+.summary-cutoff-marker::before {
+  background: var(--m-line-strong) !important;
+}
+
+.streaming-text::after,
+.typing-indicator::before {
+  background: var(--m-muted) !important;
+}
+
+.message-actions {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  padding: 2px !important;
+}
+
+.message-action-btn {
+  color: var(--m-muted) !important;
+  border-radius: 6px;
+}
+
+.message-action-btn:hover,
+.message-action-btn.tts-play:hover {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.message-action-btn.delete-msg:hover {
+  color: var(--danger) !important;
+}
+
+.chat-input-status-bar,
+.voice-live-badge {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  color: var(--m-muted) !important;
+}
+
+.queue-item {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+}
+
+/* ---------------------------------------------------------------------------
+   06 · COMPOSER
+   ------------------------------------------------------------------------- */
+
+.prompt-bar__field {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  padding: 6px 8px 6px 16px !important;
+  box-shadow: none !important;
+}
+
+.prompt-bar__field:hover {
+  border-color: var(--m-line-strong) !important;
+}
+
+.prompt-bar__field:focus-within {
+  border-color: #5a5a63 !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05) !important;
+}
+
+.prompt-bar__input {
+  color: var(--m-text) !important;
+  font-size: 14px !important;
+  background: transparent !important;
+}
+
+.prompt-bar__input::placeholder {
+  color: var(--m-faint) !important;
+}
+
+.prompt-bar__send,
+.prompt-bar__mic {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--m-radius-sm);
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--m-muted) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.prompt-bar__send {
+  background: var(--m-text) !important;
+  color: var(--m-ink) !important;
+}
+
+.prompt-bar__send:hover {
+  background: #ffffff !important;
+  transform: none !important;
+}
+
+.prompt-bar__send:disabled {
+  background: var(--m-surface-3) !important;
+  color: var(--m-faint) !important;
+}
+
+.prompt-bar__mic:hover {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.prompt-bar__mic[data-listening],
+.prompt-bar__send[data-armed] {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.prompt-bar__mic[data-listening] {
+  animation: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   07 · CHAT SIDEBAR
+   ------------------------------------------------------------------------- */
+
+.chat-sidebar {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.chat-sidebar-header {
+  border-bottom: 1px solid var(--m-line) !important;
+  padding-bottom: 10px;
+}
+
+.chat-sidebar-header h3,
+.chat-sidebar-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--m-text) !important;
+  letter-spacing: 0 !important;
+}
+
+.chat-sidebar-close,
+.chat-sidebar-action-btn,
+.chat-action-btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--m-muted) !important;
+  border-radius: 6px;
+}
+
+.chat-sidebar-close:hover,
+.chat-sidebar-action-btn:hover,
+.chat-action-btn:hover {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.chat-list-item {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--m-radius-sm);
+  padding: 9px 10px !important;
+}
+
+.chat-list-item:hover {
+  background: var(--m-surface-2) !important;
+  border-color: var(--m-line) !important;
+}
+
+.chat-list-item.active {
+  background: var(--m-surface-3) !important;
+  border-color: var(--m-line-strong) !important;
+}
+
+.chat-list-item-name {
+  color: var(--m-text) !important;
+  font-weight: 500 !important;
+}
+
+.chat-list-item-meta,
+.chat-list-item-preview,
+.chat-list-empty {
+  color: var(--m-faint) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   08 · SETTINGS
+   ------------------------------------------------------------------------- */
+
+.settings-panel {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.settings-brand {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.settings-brand-text h2 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--m-text) !important;
+  letter-spacing: 0 !important;
+}
+
+.settings-brand-text p {
+  font-size: 10px !important;
+  letter-spacing: 0.12em !important;
+  color: var(--m-faint) !important;
+}
+
+.settings-close {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--m-muted) !important;
+  border-radius: 6px;
+}
+
+.settings-close:hover {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.settings-search-container {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  margin: 12px 0 !important;
+}
+
+.settings-search-input {
+  color: var(--m-text) !important;
+  font-size: 13px !important;
+}
+
+.settings-search-input::placeholder,
+.settings-search-container .search-icon {
+  color: var(--m-faint) !important;
+}
+
+.settings-category-label {
+  color: var(--m-faint) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  margin-top: 18px !important;
+}
+
+.settings-menu-item {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--m-radius-sm);
+  padding: 10px 10px !important;
+}
+
+.settings-menu-item:hover {
+  background: var(--m-surface-2) !important;
+  border-color: var(--m-line) !important;
+  transform: none !important;
+}
+
+.settings-menu-item .icon {
+  background: var(--m-surface-3) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 7px;
+  color: var(--m-muted) !important;
+}
+
+.settings-menu-item:hover .icon {
+  color: var(--m-text) !important;
+  border-color: var(--m-line-strong) !important;
+}
+
+.settings-menu-item span[data-ui-key],
+.settings-menu-item span:not(.icon):not(.chevron) {
+  color: var(--m-text) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+}
+
+.settings-menu-item .chevron {
+  color: var(--m-faint) !important;
+}
+
+.settings-submenu {
+  background: var(--m-surface) !important;
+}
+
+.submenu-header {
+  border-bottom: 1px solid var(--m-line) !important;
+}
+
+.submenu-header h3 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--m-text) !important;
+}
+
+.back-button {
+  background: transparent !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  color: var(--m-muted) !important;
+}
+
+.back-button:hover {
+  background: var(--m-surface-3) !important;
+  color: var(--m-text) !important;
+}
+
+.settings-item {
+  border-bottom: 1px solid var(--hairline) !important;
+}
+
+.settings-item label {
+  color: var(--m-text) !important;
+  font-size: 13px !important;
+}
+
+.settings-item .description,
+.settings-panel .description,
+.settings-panel small,
+.value-display {
+  color: var(--m-faint) !important;
+}
+
+.settings-panel .description {
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+}
+
+select.settings-select,
+.settings-item .settings-textarea,
+.settings-item input[type="text"],
+.settings-item input[type="password"],
+.settings-item input[type="number"] {
+  background-color: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  color: var(--m-text) !important;
+  font-size: 13px !important;
+}
+
+.settings-item .settings-select:focus,
+.settings-item .settings-textarea:focus,
+.settings-item input:focus {
+  border-color: #5a5a63 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.settings-item input[type="range"] {
+  background-color: var(--m-surface-3) !important;
+  border-radius: var(--r-pill);
+}
+
+.settings-item input[type="range"]::-webkit-slider-thumb {
+  background: var(--m-text) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 50%;
+}
+
+.settings-item input[type="checkbox"] {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line-strong) !important;
+  border-radius: 5px;
+}
+
+.settings-item input[type="checkbox"]:checked {
+  background: var(--m-text) !important;
+  border-color: var(--m-text) !important;
+}
+
+.settings-item button,
+.settings-action-btn,
+.model-action-btn,
+.model-gallery-open-btn,
+.reset-button,
+.bg-fit-group button,
+.radio-controls-inline .radio-toggle-button,
+.button-row button {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm) !important;
+  color: var(--m-text) !important;
+  font-size: 12.5px !important;
+  transform: none !important;
+}
+
+.settings-item button:hover,
+.settings-action-btn:hover,
+.model-action-btn:hover,
+.model-gallery-open-btn:hover,
+.reset-button:hover,
+.bg-fit-group button:hover,
+.button-row button:hover {
+  background: var(--m-surface-3) !important;
+  border-color: var(--m-line-strong) !important;
+  color: var(--m-text) !important;
+  transform: none !important;
+}
+
+.bg-fit-group button.active,
+.radio-controls-inline .radio-toggle-button.active {
+  background: var(--m-text) !important;
+  border-color: var(--m-text) !important;
+  color: var(--m-ink) !important;
+}
+
+.model-gallery-hero-card,
+.link-item,
+.hero-card-icon {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm) !important;
+}
+
+.model-gallery-hero-card:hover,
+.link-item:hover {
+  border-color: var(--m-line-strong) !important;
+  transform: none !important;
+}
+
+.hero-card-icon,
+.link-icon {
+  color: var(--m-muted) !important;
+  background: var(--m-surface-3) !important;
+}
+
+#bgLibrary img {
+  border-radius: var(--m-radius-sm);
+  border: 1px solid var(--m-line);
+}
+
+#bgLibrary img:hover,
+#bgLibrary img.selected {
+  border-color: var(--m-text);
+  box-shadow: none !important;
+}
+
+.settings-footer {
+  border-top: 1px solid var(--m-line);
+}
+
+.settings-footer,
+.settings-footer a {
+  color: var(--m-faint) !important;
+  letter-spacing: 0.1em;
+  font-size: 10px !important;
+}
+
+.settings-footer a:hover {
+  color: var(--m-text) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   09 · OVERLAYS
+   ------------------------------------------------------------------------- */
+
+.model-gallery-overlay,
+.passcode-modal-overlay,
+.tutorial-overlay,
+.bg-viewer-overlay {
+  background: rgba(6, 6, 7, 0.82) !important;
+}
+
+.model-gallery-modal,
+.passcode-modal-card,
+.tutorial-card,
+.mic-permission-card {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.gallery-tab {
+  background: transparent !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  color: var(--m-muted) !important;
+}
+
+.gallery-tab:hover {
+  color: var(--m-text) !important;
+}
+
+.gallery-tab.active {
+  background: var(--m-text) !important;
+  border-color: var(--m-text) !important;
+  color: var(--m-ink) !important;
+}
+
+.model-card {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.model-card:hover {
+  border-color: var(--m-line-strong) !important;
+  transform: none !important;
+}
+
+.model-card.active {
+  border-color: var(--m-text) !important;
+}
+
+.model-card-locked-badge,
+.model-card-active-badge,
+.bg-viewer-counter {
+  background: rgba(10, 10, 11, 0.85) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 6px !important;
+  color: var(--m-muted) !important;
+  letter-spacing: 0.08em;
+}
+
+.bg-viewer-close,
+.bg-viewer-nav {
+  background: rgba(19, 19, 21, 0.92) !important;
+  border: 1px solid var(--m-line) !important;
+  color: var(--m-muted) !important;
+}
+
+.bg-viewer-close:hover,
+.bg-viewer-nav:hover {
+  color: var(--m-text) !important;
+  border-color: var(--m-line-strong) !important;
+}
+
+.bg-viewer-overlay img {
+  border-radius: var(--m-radius);
+}
+
+.passcode-modal-card input,
+.passcode-input {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm);
+  color: var(--m-text) !important;
+}
+
+/* Toasts */
+.toast,
+.notification-toast {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm) !important;
+  color: var(--m-text) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   10 · LANDING
+   ------------------------------------------------------------------------- */
+
+.landing-overlay {
+  background: var(--m-bg) !important;
+}
+
+.landing-skip-btn {
+  background: transparent !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--r-pill) !important;
+  color: var(--m-muted) !important;
+  letter-spacing: 0.08em;
+}
+
+.landing-skip-btn:hover {
+  color: var(--m-text) !important;
+  border-color: var(--m-line-strong) !important;
+}
+
+.landing-hero-card {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  box-shadow: none !important;
+}
+
+.landing-hero-img {
+  filter: none !important;
+}
+
+.landing-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+}
+
+.landing-tagline,
+.landing-subtitle,
+.landing-caption {
+  color: var(--m-faint) !important;
+  letter-spacing: 0.16em !important;
+}
+
+.landing-enter-btn {
+  background: var(--m-text) !important;
+  border: 1px solid var(--m-text) !important;
+  border-radius: var(--r-pill) !important;
+  color: var(--m-ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.landing-enter-btn:hover {
+  background: #ffffff !important;
+  transform: none !important;
+}
+
+.landing-roster-title {
+  color: var(--m-faint) !important;
+  letter-spacing: 0.16em !important;
+}
+
+.landing-character-card {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  box-shadow: none !important;
+}
+
+.landing-character-card:hover {
+  border-color: var(--m-line-strong) !important;
+  transform: none !important;
+}
+
+.landing-character-card.active {
+  border-color: var(--m-text) !important;
+}
+
+.landing-character-name {
+  color: var(--m-text) !important;
+  letter-spacing: 0.1em !important;
+}
+
+.landing-character-lock {
+  background: rgba(10, 10, 11, 0.85) !important;
+  border: 1px solid var(--m-line) !important;
+  color: var(--m-muted) !important;
+  border-radius: 6px !important;
+  letter-spacing: 0.08em;
+}
+
+.direct-voice-pill {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--r-pill) !important;
+  color: var(--m-text) !important;
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   11 · DEBUG
+   ------------------------------------------------------------------------- */
+
+.debug-panel {
+  background: var(--m-surface) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius) !important;
+  color: var(--m-text) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.debug-panel * {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+   12 · TYPE + CONTROLS
+   ------------------------------------------------------------------------- */
+
+::selection {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b31 !important;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a42 !important;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(236, 236, 238, 0.7);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   13 · RESPONSIVE TRIM
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+
+  .nowtime {
+    padding: 6px 9px;
+  }
+
+  #time {
+    font-size: 16px !important;
+  }
+
+  .prompt-bar__field {
+    border-radius: var(--m-radius) !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   14 · CORRECTIONS for structure that assumed the glass skin
+   ------------------------------------------------------------------------- */
+
+/* The fade masks were part of the "floating glass" look; on a flat panel they
+   just clip the first line of text. */
+.chat-history,
+.settings-panel,
+.chat-list,
+.transcript-panel {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+.prompt-bar-history {
+  padding: 10px !important;
+}
+
+.chat-history {
+  padding: 4px 2px !important;
+  gap: 14px !important;
+}
+
+/* Assistant turns are plain text; the old rail padding is gone. */
+.model-message {
+  padding: 4px 2px !important;
+  max-width: 92%;
+}
+
+.message.user-message {
+  padding: 9px 13px !important;
+  max-width: 78%;
+  color: var(--m-text) !important;
+}
+
+.message.model-message {
+  color: var(--m-text) !important;
+}
+
+#colon {
+  opacity: 1 !important;
+  color: var(--m-faint) !important;
+}
+
+/* Rails, carets and other glass-era decoration inside a message. */
+.model-message::before,
+.user-message::before,
+.message::before,
+.message::after {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.streaming-text::after {
+  content: "" !important;
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--m-muted) !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* Row actions live in the margin next to the turn — no shifting, no overlap —
+   and only surface while the turn is hovered. */
+.message {
+  padding-right: 104px !important;
+}
+
+.message.user-message {
+  padding-right: 13px !important;
+}
+
+.message-actions {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  display: none !important;
+  width: fit-content !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 2px;
+  background: transparent !important;
+  border: 0 !important;
+  transform: translateY(-50%);
+}
+
+.model-message .message-actions {
+  right: 0 !important;
+  left: auto !important;
+}
+
+.user-message .message-actions {
+  right: auto !important;
+  left: -104px !important;
+}
+
+.message:hover .message-actions,
+.message:focus-within .message-actions {
+  display: flex !important;
+}
+
+.message-action-btn {
+  width: 24px;
+  height: 24px;
+  color: var(--m-faint) !important;
+}
+
+.message:hover .message-action-btn {
+  color: var(--m-muted) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   15 · NEUTRALISE leftover colour accents
+   ------------------------------------------------------------------------- */
+
+.settings-search-input {
+  background-color: var(--m-surface-2) !important;
+  border: 0 !important;
+}
+
+.settings-search-container {
+  background: var(--m-surface-2) !important;
+}
+
+.model-tag,
+.model-card-tags span {
+  background: var(--m-surface-3) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 5px !important;
+  color: var(--m-muted) !important;
+  letter-spacing: 0.1em !important;
+}
+
+.landing-feature-icon,
+.landing-feature-icon svg,
+.landing-feature-card svg {
+  color: var(--m-muted) !important;
+  stroke: currentColor !important;
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+}
+
+.passcode-modal-icon {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line) !important;
+  color: var(--m-muted) !important;
+}
+
+.passcode-error-msg {
+  color: var(--danger) !important;
+  border-color: rgba(224, 131, 138, 0.36) !important;
+}
+
+.voice-live-dot,
+.chat-input-status-bar .queue-info::before {
+  background: var(--m-muted) !important;
+}
+
+/* Roster portraits: plain ring instead of the neon gradient frame. */
+.landing-character-avatar {
+  background: var(--m-surface-2) !important;
+  border: 1px solid var(--m-line-strong) !important;
+  box-shadow: none !important;
+}
+
+.landing-character-card:hover .landing-character-avatar,
+.landing-character-card.selected .landing-character-avatar,
+.landing-character-card.active .landing-character-avatar {
+  border-color: var(--m-text) !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.landing-character-card.locked .landing-character-avatar {
+  filter: grayscale(1) brightness(0.72) !important;
+}
+
+/* Settings rows read as a list, not as a stack of cards. */
+.settings-item {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  border-radius: 0 !important;
+  padding: 14px 2px !important;
+  box-shadow: none !important;
+}
+
+.settings-submenu .settings-item:last-child,
+.settings-item:last-child {
+  border-bottom: 0 !important;
+}
+
+.settings-item > label,
+.settings-item .settings-label {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}

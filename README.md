@@ -174,23 +174,36 @@ AURA/
 
 ### Interface & theming
 
-The companion UI is built from a small design-system layer on top of the original component styles:
+The companion UI is a flat, quiet, greyscale system layered over the original component styles:
 
 | File | Role |
 |---|---|
-| `app/styles/tokens.css` | Palette, glass surfaces, radii, elevation, motion, and type tokens |
-| `app/styles/aurora.css` | The aurora skin: HUD, composer, transcript, settings drawer, overlays, landing |
+| `app/styles/tokens.css` | Palette, surfaces, radii, elevation, motion, and type tokens |
+| `app/styles/aurora.css` | Component skin: HUD, composer, transcript, settings drawer, overlays, landing |
+| `app/styles/minimal.css` | Final skin: flattens gradients, glows and blur into 1px lines and solid surfaces |
 | `app/styles/chat.css`… | Per-component layout and behaviour hooks (structure, states, geometry) |
 
-Re-skinning AURA is mostly a matter of editing the tokens — change `--sakura`, `--iris`, `--ice`, or the glass surfaces and the whole interface follows. Every element identifier, state class, and API used by the scripts is unchanged.
+Re-skinning AURA is mostly a matter of editing the tokens — the surface ladder
+(`--aura-void` → `--aura-elevated`), the text greys, `--m-line` and `--m-radius`
+drive almost everything, and `minimal.css` keeps every legacy accent variable
+pinned to a neutral so nothing drifts back into colour. Every element
+identifier, state class, and API used by the scripts is unchanged.
 
-#### Keeping it fast
+#### Performance
 
-The stage is the app's signature, so it is built to cost almost nothing per frame:
+The stage is deliberately still: no dot grid, no drifting petals, no canvas
+sparkles, and no animated blur. Measured in the headless harness at 1440×900
+(software raster, no GPU) the app now holds a steady **60 fps idle and 60 fps
+while the pointer moves** — the previous ambient version measured 1.1 fps in the
+same harness. The rules that keep it there:
 
-- **The dot field is two layers.** A whole grid is painted once into `#dotFieldCanvas` on resize and then never touched; the pointer interaction lives in a small 440 px "lens" canvas that only contains the dots being displaced and is moved with a compositor-only transform.
-- **Glass without blur.** No surface uses `backdrop-filter`. Blur behind the chrome means re-reading and re-blurring the live stage on every frame — measured at roughly 7× the frame cost of the same page with plain layered translucency, which looks the same on a near-black background.
-- **Ambient light is static.** The aurora wash is part of the stage background image rather than an animated, blurred full-screen layer, and all remaining page animation runs on `transform`/`opacity`/`translate` so it never triggers layout or repaint.
+- **No `backdrop-filter` anywhere.** Blurred chrome re-reads and re-blurs the
+  live stage on every frame; layered translucency looks the same on a near-black
+  background and costs nothing.
+- **No decorative gradients or glows.** Highlights come from 1px borders and one
+  elevation shadow, both of which are cheap to composite.
+- **Animation is opt-in and compositor-only.** Entry fades use `opacity` and
+  `transform`; nothing animates layout, filters or colours in a loop.
 
 ## `07` — Contribute
 

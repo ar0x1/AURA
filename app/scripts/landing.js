@@ -6,29 +6,8 @@
     const skipBtn = document.getElementById('landingSkipBtn');
     const sakuraContainer = document.getElementById('landingSakuraContainer');
 
-    // Create subtle Sakura petals
-    if (sakuraContainer) {
-      const petalCount = 18;
-      for (let i = 0; i < petalCount; i++) {
-        const petal = document.createElement('div');
-        petal.className = 'landing-sakura-petal';
-        
-        const size = Math.random() * 8 + 6;
-        const left = Math.random() * 100;
-        const duration = Math.random() * 8 + 8;
-        const delay = Math.random() * 10;
-        const opacity = Math.random() * 0.4 + 0.3;
-
-        petal.style.width = `${size}px`;
-        petal.style.height = `${size * 1.3}px`;
-        petal.style.left = `${left}%`;
-        petal.style.animationDuration = `${duration}s, ${duration * 0.6}s`;
-        petal.style.animationDelay = `${delay}s, ${delay * 0.2}s`;
-        petal.style.opacity = opacity;
-
-        sakuraContainer.appendChild(petal);
-      }
-    }
+    // The minimal skin has no drifting decoration: the landing is still, and
+    // the character art is the only thing that draws the eye.
 
     function hideLanding() {
       if (landingOverlay) {
