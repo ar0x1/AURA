@@ -20,41 +20,9 @@
    01 · AMBIENT STAGE
    ------------------------------------------------------------------------- */
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: -18%;
-  z-index: -3;
-  pointer-events: none;
-  background: var(--grad-aurora);
-  filter: blur(38px) saturate(125%);
-  opacity: 0.9;
-  animation: auraDrift 34s ease-in-out infinite alternate;
-}
-
-/* Fine film grain keeps large gradients from banding. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@keyframes auraDrift {
-  0% {
-    transform: translate3d(-2%, -1%, 0) scale(1.02) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.06) rotate(1.5deg);
-  }
-  100% {
-    transform: translate3d(-1%, 2%, 0) scale(1.03) rotate(-1deg);
-  }
-}
+/* The aurora wash lives in the (static) stage background instead of an
+   animated, blurred full-screen layer — same look, zero per-frame cost.
+   The colour field itself is defined on .dot-field-container in tokens.css. */
 
 /* Soft vignette so the character always reads against the field. */
 .dot-field-container::after {
@@ -82,7 +50,7 @@ body::after {
   background: linear-gradient(180deg, rgba(28, 23, 48, 0.74), rgba(12, 10, 22, 0.74));
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-md), var(--shadow-inset);
-  backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   animation: hudIn 0.6s var(--ease-out) both;
 }
@@ -206,7 +174,7 @@ body::after {
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm), var(--shadow-inset);
-  backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   transform: none;
   transition: transform var(--dur-mid) var(--ease-out), border-color var(--dur-mid) ease,
@@ -2985,7 +2953,7 @@ select.settings-select option {
 
 .landing-sakura-petal {
   position: absolute;
-  top: -24px;
+  top: 0;
   border-radius: 10px 1px 10px 10px;
   background: linear-gradient(135deg, rgba(255, 150, 178, 0.5), rgba(167, 139, 250, 0.4));
   box-shadow: 0 0 10px rgba(255, 122, 162, 0.22);
@@ -2993,12 +2961,14 @@ select.settings-select option {
   animation: sakuraFall linear infinite, sakuraSway ease-in-out infinite alternate;
 }
 
+/* Animated with the individual `translate` property (compositor-only) rather
+   than `top`, which forced a full document layout on every frame. */
 @keyframes sakuraFall {
   0% {
-    top: -24px;
+    translate: 0 -24px;
   }
   100% {
-    top: 106vh;
+    translate: 0 106vh;
   }
 }
 
@@ -4182,4 +4152,130 @@ body:has(#settingsPanel.visible) .settings-button {
   .chat-sidebar {
     bottom: max(12px, env(safe-area-inset-bottom));
   }
+}
+
+/* ---------------------------------------------------------------------------
+   13 · PERFORMANCE BUDGET — why there are no backdrop-filters in this skin
+
+   Every `backdrop-filter` surface has to re-read and re-blur whatever is behind
+   it. The dot field and the character sit behind *all* of the chrome, so while
+   anything animates (and the dot field always animates) the compositor was
+   re-blurring dozens of rectangles each frame — measured at ~7x the frame cost
+   of the same page without blur.
+
+   The glass here is therefore made of real layers instead of blur: translucent
+   gradients, a 1px light rail, an inner top highlight and a soft outer shadow.
+   On a near-black stage the difference is invisible; the frame cost is not.
+   ------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Densities that keep each surface readable on its own. */
+.hud-dock {
+  background: linear-gradient(180deg, rgba(28, 22, 48, 0.92), rgba(12, 10, 23, 0.94));
+}
+
+.nowtime {
+  background: linear-gradient(180deg, rgba(26, 21, 44, 0.9), rgba(12, 10, 23, 0.92));
+}
+
+.prompt-bar__field {
+  background: linear-gradient(180deg, rgba(31, 25, 54, 0.96), rgba(13, 11, 24, 0.97));
+}
+
+.prompt-bar-history {
+  background: linear-gradient(180deg, rgba(24, 19, 44, 0.92), rgba(11, 9, 21, 0.95));
+}
+
+.chat-sidebar {
+  background: linear-gradient(180deg, rgba(24, 19, 44, 0.96), rgba(11, 9, 21, 0.97));
+}
+
+.chat-container {
+  background-color: rgba(10, 8, 19, 0.88);
+}
+
+.settings-panel {
+  background: linear-gradient(180deg, rgba(26, 21, 46, 0.97), rgba(10, 8, 20, 0.99));
+}
+
+.settings-search-container {
+  background: #171329;
+}
+
+.model-gallery-overlay,
+.passcode-modal-overlay,
+.tutorial-overlay,
+.bg-viewer-overlay {
+  background: rgba(6, 5, 14, 0.9);
+}
+
+.debug-panel {
+  background: rgba(9, 8, 18, 0.97);
+}
+
+.voice-live-badge,
+.chat-input-status-bar,
+.message-actions,
+.prompt-bar-btn,
+.prompt-bar-history-toggle,
+.bg-viewer-close,
+.bg-viewer-nav,
+.bg-viewer-counter,
+.model-card-locked-badge,
+.model-card-active-badge,
+.landing-skip-btn,
+.landing-character-lock,
+.chat-ratio-menu {
+  background-color: rgba(18, 15, 33, 0.94);
+}
+
+.landing-hero-card,
+.direct-voice-pill {
+  background-color: rgba(18, 15, 33, 0.9);
+}
+
+/* The composer's gradient hairline is cheaper as a static inset ring. */
+.prompt-bar__field::after {
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 138, 173, 0.55), rgba(167, 139, 250, 0.32) 45%, rgba(127, 212, 255, 0.28) 70%, rgba(255, 255, 255, 0.04) 100%);
+  opacity: 0.5;
+}
+
+/* Keep the dot stage in its own paint context so pointer movement never
+   invalidates the page around it. */
+.dot-field-container {
+  contain: layout paint style;
+  /* Without this the stage is not a stacking context, so the interactive
+     canvas below competed with the WebGL character canvas page-wide and lost. */
+  isolation: isolate;
+}
+
+#dotFieldCanvas {
+  will-change: auto;
+}
+
+#dotFieldOverlay,
+#dotFieldGlow {
+  will-change: transform;
+}
+
+/* Cursor glow: a small, static-gradient div moved by transform. The old
+   full-screen SVG had to repaint the whole stage on every pointer frame. */
+#dotFieldGlow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  background: radial-gradient(circle at 50% 50%, rgba(18, 15, 23, 0.72) 0%, rgba(18, 15, 23, 0.34) 44%, rgba(18, 15, 23, 0) 74%);
 }

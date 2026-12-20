@@ -250,7 +250,7 @@
 
       const resize = () => {
         const rect = field.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = Math.max(1, Math.floor(rect.width));
         height = Math.max(1, Math.floor(rect.height));
         canvas.width = Math.floor(width * dpr);
@@ -263,7 +263,7 @@
       resize();
       window.addEventListener('resize', resize, { passive: true });
 
-      const COUNT = 28;
+      const COUNT = 14;
       const sparks = [];
 
       for (let i = 0; i < COUNT; i++) {
@@ -280,8 +280,17 @@
       }
 
       let lastTime = performance.now();
+      let lastPaint = 0;
+      const reduceMotion = typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const animate = (now) => {
+        requestAnimationFrame(animate);
+
+        // Decorative particles at ~30fps is indistinguishable and ~half cost.
+        if (now - lastPaint < 32) return;
+        lastPaint = now;
+
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
@@ -313,11 +322,9 @@
           ctx.arc(s.x, s.y, s.size * (0.8 + this.typing.energy * 0.3), 0, Math.PI * 2);
           ctx.fill();
         }
-
-        requestAnimationFrame(animate);
       };
 
-      requestAnimationFrame(animate);
+      if (!reduceMotion) requestAnimationFrame(animate);
     }
   }
 

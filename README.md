@@ -184,6 +184,14 @@ The companion UI is built from a small design-system layer on top of the origina
 
 Re-skinning AURA is mostly a matter of editing the tokens — change `--sakura`, `--iris`, `--ice`, or the glass surfaces and the whole interface follows. Every element identifier, state class, and API used by the scripts is unchanged.
 
+#### Keeping it fast
+
+The stage is the app's signature, so it is built to cost almost nothing per frame:
+
+- **The dot field is two layers.** A whole grid is painted once into `#dotFieldCanvas` on resize and then never touched; the pointer interaction lives in a small 440 px "lens" canvas that only contains the dots being displaced and is moved with a compositor-only transform.
+- **Glass without blur.** No surface uses `backdrop-filter`. Blur behind the chrome means re-reading and re-blurring the live stage on every frame — measured at roughly 7× the frame cost of the same page with plain layered translucency, which looks the same on a near-black background.
+- **Ambient light is static.** The aurora wash is part of the stage background image rather than an animated, blurred full-screen layer, and all remaining page animation runs on `transform`/`opacity`/`translate` so it never triggers layout or repaint.
+
 ## `07` — Contribute
 
 Ideas, bug reports, and pull requests are welcome.

@@ -179,10 +179,13 @@ body {
   pointer-events: none;
   overflow: hidden;
   background-color: #08060f;
+  /* Static aurora field: painted once, never animated. */
   background-image:
-    radial-gradient(120% 90% at 15% 0%, rgba(94, 63, 168, 0.28), transparent 62%),
-    radial-gradient(100% 80% at 92% 8%, rgba(255, 122, 162, 0.14), transparent 60%),
-    radial-gradient(120% 100% at 50% 110%, rgba(52, 104, 168, 0.24), transparent 66%);
+    radial-gradient(78% 62% at 16% -6%, rgba(120, 82, 208, 0.34), transparent 66%),
+    radial-gradient(64% 54% at 92% 2%, rgba(255, 122, 162, 0.2), transparent 64%),
+    radial-gradient(70% 58% at 82% 92%, rgba(127, 212, 255, 0.16), transparent 66%),
+    radial-gradient(90% 78% at 18% 104%, rgba(88, 56, 168, 0.26), transparent 68%),
+    linear-gradient(180deg, #0a0817 0%, #070610 58%, #06050d 100%);
 }
 
 #dotFieldCanvas {

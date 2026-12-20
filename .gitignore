@@ -10,3 +10,6 @@ node_modules/
 
 # generated UI previews
 preview-ui/
+
+# local scriptless test harness
+_harness/
